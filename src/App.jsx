@@ -8,9 +8,10 @@ import Vans from './pages/Vans';
 
 function App() {
   return (
+    <>
+      <Header/>
     <Router>
       <div>
-        <Header />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/Cars" element={<Cars />} />
@@ -19,6 +20,7 @@ function App() {
         </Routes>
       </div>
     </Router>
+    </> 
   );
 }
 
