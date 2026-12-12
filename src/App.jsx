@@ -9,7 +9,7 @@ import Vans from './pages/Vans';
 function App() {
   return (
     <>
-      <Header/>
+    <Header/>
     <Router>
       <div>
         <Routes>

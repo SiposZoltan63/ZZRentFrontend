@@ -1,5 +1,5 @@
 import React from 'react'
-import Cards from '../components/Cards'
+import Cards from '../components/PagesCards'
 
 export default function Vans(props) {
   return (
