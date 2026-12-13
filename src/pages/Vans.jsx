@@ -1,14 +1,20 @@
-import React from 'react'
-import Cards from '../components/PagesCards'
+import React, { useEffect, useState } from 'react';
+import Cards from '../components/Cards'
 
 export default function Vans(props) {
-  return (
-    <div className="tartalom">
-      <div className="row g-4 justify-content-center w-100" id="carContainer">
-        <Cards title="Ford Transit Van" src="url" text="For 4-5 passengers" linktext="View Details" link=""/>
-        <Cards title="Mercedes-Benz Sprinter" src="url" text="For 6-9 passengers" linktext="View Details" link=""/>
-        <Cards title="Fiat Ducato" src="url" text="For moving & transport" linktext="View Details" link=""/>
+  const [vehicles, setvehicles] = useState([]);
+  
+    useEffect(() => {
+          fetch("https://localhost:7153/api/Vehicles").then(response => response.json()).then(data => {setvehicles(data)})
+        }, [])
+  
+    return (
+      <div className="container my-4">
+        <div className="row g-4">
+          {
+              vehicles.map(vehicles => <Cards key={vehicles.id} vehicles={vehicles}/>)
+          }
+        </div>
       </div>
-    </div>
-  )
+    );
 }

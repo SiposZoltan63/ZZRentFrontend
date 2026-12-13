@@ -5,7 +5,7 @@ export default function Cars() {
   const [vehicles, setvehicles] = useState([]);
 
   useEffect(() => {
-        fetch("https://localhost:7153/scalar/").then(response => response.json()).then(data => {setvehicles(data)})
+        fetch("https://localhost:7153/api/Vehicles").then(response => response.json()).then(data => {setvehicles(data)})
       }, [])
 
   return (
